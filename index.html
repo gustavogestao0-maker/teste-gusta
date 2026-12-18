@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descubra seu perfil financeiro e o primeiro passo para sair das dívidas</title>
+<meta name="description" content="Responda 8 perguntas rápidas e veja o que pagar primeiro pra sair da bola de neve das dívidas em 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#0d1530;--bg2:#141f45;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--c:#ff7a45;--c2:#ffb347;--ok:#34d399;--tx:#eef1fb;--mut:#a5aecb;--ink:#121a36}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--tx);background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg1) 70%) fixed;min-height:100vh;-webkit-font-smoothing:antialiased;line-height:1.5}
+body.light{background:linear-gradient(180deg,#eef0fa,#f7f3ee) fixed;color:var(--ink)}
+h1,h2,h3,.pf{font-family:Poppins,sans-serif}
+.wrap{max-width:460px;margin:0 auto;padding:0 18px 50px}
+.hd{position:sticky;top:0;padding:14px 0 10px;background:var(--bg1);display:none;z-index:5}
+.hd.on{display:block}
+.track{height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c2),var(--c));transition:width .4s}
+.hrow{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:6px}
+.hrow a{color:var(--mut);cursor:pointer;text-decoration:underline}
+.screen{display:none;animation:in .35s ease}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.center{min-height:calc(100vh - 80px);display:flex;flex-direction:column;justify-content:center}
+.land{text-align:center;padding-top:48px}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:6px 12px;border-radius:99px;background:rgba(255,122,69,.14);color:#ffc4a8;border:1px solid rgba(255,122,69,.3)}
+.land h1{font-size:34px;line-height:1.15;margin:18px 0 12px}
+.land h1 em{font-style:normal;color:var(--c)}
+.land p{color:var(--mut);font-size:15px;max-width:360px;margin:0 auto 18px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.chips span{font-size:12px;padding:6px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.btn{display:block;width:100%;border:0;cursor:pointer;font:700 16px Poppins,sans-serif;padding:16px;border-radius:14px;color:#1a1208;background:linear-gradient(90deg,var(--c2),var(--c));box-shadow:0 10px 30px rgba(255,122,69,.3);text-decoration:none;text-align:center;transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.preview{position:relative;margin:26px auto 0;max-width:300px;border-radius:18px;padding:18px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.preview .blur{filter:blur(4px);opacity:.6}
+.preview .lock{position:absolute;inset:0;display:grid;place-items:center}
+.preview .lock span{background:rgba(13,21,48,.9);padding:7px 12px;border-radius:99px;font-size:12px;font-weight:600}
+.q h2{font-size:24px;line-height:1.25;margin:28px 0 8px}
+.q .note{font-size:13px;color:var(--mut);margin-bottom:14px}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--tx);font:500 15px Inter,sans-serif;transition:.15s}
+.opt:hover{border-color:rgba(255,122,69,.6)}
+.opt.sel{border-color:var(--c);background:rgba(255,122,69,.14)}
+.opt .e{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:20px;background:rgba(255,255,255,.07);flex:none}
+.opt .r{margin-left:auto;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none}
+.opt.sel .r{border-color:var(--c);background:var(--c)}
+.inter{text-align:center}
+.inter .big{font-size:56px}
+.inter h2{font-size:26px;margin:10px 0}
+.inter p{color:var(--mut);margin-bottom:24px}
+.ld{text-align:center}
+.ld .pct{font:800 52px Poppins,sans-serif;color:var(--c)}
+.ld ul{list-style:none;text-align:left;max-width:320px;margin:20px auto 0;display:grid;gap:10px}
+.ld li{color:var(--mut);font-size:14px;transition:color .3s}
+.ld li.done{color:var(--tx)}
+.ld li:before{content:"○ "}
+.ld li.done:before{content:"✓ ";color:var(--ok);font-weight:700}
+.hero{margin-top:24px;border-radius:22px;padding:22px 20px;text-align:center;color:#fff;background:linear-gradient(160deg,#1b2a5e,#0d1530);box-shadow:0 20px 50px rgba(13,21,48,.35)}
+.hero .tag{font-size:11px;letter-spacing:1.5px;font-weight:600;color:#ffc4a8}
+.hero .em{font-size:46px;margin-top:6px}
+.hero h2{font-size:28px;margin:2px 0 8px}
+.hero p{font-size:14px;color:#c6cde6}
+.gauge{position:relative;width:170px;margin:16px auto 4px}
+.gauge svg{width:100%;display:block}
+.gauge .n{position:absolute;left:0;right:0;bottom:4px;font:800 32px Poppins,sans-serif}
+.gauge .n small{font-size:13px;color:#a5aecb;font-weight:600}
+.lvl{font-size:13px;color:#c6cde6}.lvl b{color:var(--c2)}
+.step1{margin:14px 0 10px;padding:12px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.step1 small{font-size:12px;color:#c6cde6}
+.step1 div{font:700 16px Poppins,sans-serif}
+.proj{font-size:14px}.proj b{color:var(--c2)}
+.tiny{font-size:11px;color:#8d96b6;margin-top:6px}
+.box{margin-top:16px;background:#fff;color:var(--ink);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(18,26,54,.06)}
+.box h3{font-size:17px;margin-bottom:12px}
+.num{list-style:none;display:grid;gap:10px;counter-reset:n}
+.num li{counter-increment:n;display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px}
+.num li:before{content:counter(n);flex:none;width:24px;height:24px;border-radius:50%;background:#1b2a5e;color:#fff;font-size:12px;display:grid;place-items:center}
+.box .mut{font-size:12px;color:#6b7290;margin-top:10px}
+.why{background:#fff6ef;border:1px solid #ffd9c2}
+.why .k{font-size:11px;letter-spacing:1px;font-weight:700;color:#d8592a}
+.why p{font-size:14px;margin-top:10px}
+.mock{border-radius:14px;background:linear-gradient(160deg,#1b2a5e,#0d1530);color:#fff;padding:14px;margin:6px 0 14px}
+.mock .t{font-size:11px;color:#a5aecb;letter-spacing:1px;margin-bottom:6px}
+.mock .l{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.mock .l:last-child{border:0;color:var(--ok);font-weight:700}
+.feat{list-style:none;display:grid;gap:8px;margin:10px 0 14px}
+.feat li{font-size:14px;padding-left:24px;position:relative}
+.feat li:before{content:"✓";position:absolute;left:0;color:#14a06f;font-weight:800}
+.price{text-align:center;margin:4px 0 12px}
+.price .v{font:800 40px Poppins,sans-serif;color:#1b2a5e}
+.price small{display:block;font-size:12px;color:#6b7290}
+.guar{font-size:13px;background:#ecfbf4;border-radius:12px;padding:12px;margin-top:12px}
+.after{text-align:center;font-size:12px;color:#6b7290;margin-top:8px}
+.redo{display:block;text-align:center;margin-top:20px;font-size:13px;color:#6b7290;cursor:pointer;text-decoration:underline}
+.vs{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+.vs th,.vs td{padding:9px 6px;border-bottom:1px solid #eceef5;text-align:left;vertical-align:top}
+.vs th{font-size:12px;color:#6b7290}.vs td:nth-child(3){color:#14a06f;font-weight:600}
+.bon{display:grid;gap:10px;margin:6px 0 14px}
+.bon div{border:1px dashed #ffb48f;background:#fff9f4;border-radius:12px;padding:10px 12px;font-size:13px}
+.bon b{display:block;font-size:14px}
+.juros{background:#fff1f1;border:1px solid #ffc9c9}.juros .k{color:#d33}
+.juros .big{font:800 30px Poppins,sans-serif;color:#d33;margin:6px 0 2px}
+details{border-bottom:1px solid #eceef5;padding:11px 0;font-size:14px}
+details summary{font-weight:600;cursor:pointer;list-style:none}
+details summary:before{content:"＋ ";color:#d8592a}
+details p{margin-top:8px;color:#4b5270}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#fff;box-shadow:0 -8px 24px rgba(18,26,54,.12);padding:10px 16px;display:none}
+.sticky.on{display:block}.sticky .in{max-width:460px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.sticky small{font-size:12px;color:#4b5270;line-height:1.3;flex:1}.sticky .btn{width:auto;padding:12px 16px;font-size:14px;flex:none}
+body.light .wrap{padding-bottom:110px}
+.foot{text-align:center;font-size:11px;color:#8d96b6;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hd" id="hd"><div class="track"><i id="bar"></i></div><div class="hrow"><span id="qcount">Pergunta 1 de 6</span><a onclick="restart()">Recomeçar</a></div></header>
+
+  <section class="screen on land" id="s-land">
+    <span class="badge">💸 Saia das dívidas · teste gratuito</span>
+    <h1>Descubra seu <em>perfil financeiro</em> e o primeiro passo pra sair da bola de neve das dívidas</h1>
+    <p>Mesmo ganhando pouco. Responda 8 perguntas rápidas e veja <b>o que pagar primeiro</b> pra começar 2027 com o nome limpo e paz de espírito.</p>
+    <div class="chips"><span>⏱ 1 minuto</span><span>🎯 Resultado personalizado</span><span>🔒 Sem cadastro</span></div>
+    <p style="font-size:12px;margin-bottom:16px">📊 Você não está sozinho: 84,6 milhões de brasileiros estão com contas atrasadas (Serasa, out/2026).</p>
+    <button class="btn" onclick="start()">Descobrir meu perfil →</button>
+    <div class="preview"><div class="blur"><div style="font-size:11px;letter-spacing:1px">SEU PERFIL FINANCEIRO</div><div style="font-size:34px">🎢</div><div class="pf" style="font-size:20px;font-weight:800">Montanha-Russa</div><div class="pf" style="font-size:28px;font-weight:800;color:#ff7a45">38</div></div><div class="lock"><span>🔒 Seu resultado aparece aqui</span></div></div>
+  </section>
+
+  <div id="dyn"></div>
+
+  <section class="screen" id="s-load"><div class="center ld">
+    <div class="pct" id="pct">0%</div><p>Analisando suas respostas...</p>
+    <ul id="lsteps"><li>Entendendo como você acompanha seu dinheiro</li><li>Medindo o peso das suas dívidas</li><li>Estimando quanto os juros te custam</li><li>Calculando sua projeção de 12 meses</li><li>Montando seu primeiro passo</li></ul>
+  </div></section>
+
+  <section class="screen" id="s-res"></section>
+</div>
+<div class="sticky" id="stk"></div>
+
+<script>
+const Q=[
+ {k:'fim',t:'O salário entra e...',o:[['😰','...já sai. Pago a fatura, fico sem dinheiro e volto pro cartão. Um looping.'],['😬','...pago o mais urgente e empurro o resto pro mês que vem.'],['😐','...fecha no zero, não sobra nada.'],['🙂','...sobra um pouco, mas não sei pra onde mandar.']]},
+ {k:'ctrl',t:'Você sabe quanto deve, somando tudo?',o:[['🙈','Nem quero olhar, tenho medo do número.'],['🤷','Mais ou menos, é muita coisa espalhada.'],['📱','Só sei do cartão, pelo app do banco.'],['📊','Sei certinho, só não sei por onde atacar.']]},
+ {inter:1,big:'🤝',t:'Não é falta de vergonha na cara',p:'São <b>84 milhões</b> de brasileiros com conta atrasada, e quase metade ganha até 1 salário mínimo. A bola de neve tem culpado: <b>os juros foram feitos pra crescer mais rápido do que você paga</b>. E quando o salário mal paga o básico, conselho de quem nunca passou aperto não serve. O que muda o jogo não é cortar o cafezinho. É saber <b>o que pagar primeiro</b>.'},
+ {k:'peso',t:'Qual dívida mais pesa no seu bolso hoje?',o:[['💳','Cartão de crédito: fatura, rotativo, parcelado ou Pix no cartão.'],['🏦','Empréstimo, consignado ou empréstimo pra pagar outro empréstimo.'],['⚠️','Cheque especial ou contas atrasadas (luz, água, aluguel).'],['🛍️','Parcelinhas de 12x e carnê de loja que viraram uma montanha.'],['❓','São várias, já perdi a conta.'],['✅','Não tenho dívida, só falta controle.']]},
+ {k:'total',t:'Mais ou menos, quanto você deve somando tudo?',n:'Chute mesmo. Serve só pra estimar quanto os juros te custam.',o:[['🟢','Até R$2 mil'],['🟡','De R$2 mil a R$5 mil'],['🟠','De R$5 mil a R$15 mil'],['🔴','Mais de R$15 mil'],['🙈','Não faço ideia']]},
+ {k:'renda',t:'Qual é, mais ou menos, a sua renda por mês?',n:'🔒 Fica só no seu aparelho. Serve para calcular sua projeção.',o:[['🪙','Até R$2 mil'],['💵','De R$2 mil a R$4 mil'],['💰','De R$4 mil a R$7 mil'],['💎','Acima de R$7 mil'],['🤐','Prefiro não dizer']]},
+ {k:'dor',t:'O que mais tira a sua paz hoje?',n:'Seja sincero: ninguém vê essa resposta além de você.',o:[['📞','As ligações e mensagens de cobrança.'],['😔','A vergonha. Escondo as contas de quem eu amo.'],['👧','Dizer "não" pros meus filhos ou pra minha família.'],['😵','O medo de que essa dívida nunca acabe.'],['🧾','O nome sujo: não consigo crédito pra nada.']]},
+ {inter:1,big:'👀',t:'Seu perfil já está aparecendo',p:'Faltam só <b>2 perguntas</b> pra montar seu nível de controle, sua projeção de 12 meses e a ordem certa pra sair da bola de neve.'},
+ {k:'prio',t:'Se 2027 resolvesse UMA coisa, qual seria?',o:[['🧼','Limpar meu nome.'],['✂️','Quitar o cartão e sair do rotativo.'],['😮‍💨','Parar a bola de neve e dormir em paz.'],['🐷','Ter uma reserva pra nunca mais passar aperto.']]},
+ {k:'trava',t:'O que você já tentou e não funcionou?',o:[['🤔','Pagar um pouco de cada. Não sei por qual dívida começar.'],['📈','Pago, pago, e a dívida não diminui.'],['✂️','Cortar o cafezinho e as besteiras. Não adiantou.'],['🧩','Planilha. Começo e largo em uma semana.'],['🔁','Peguei empréstimo pra pagar dívida. Virou outra dívida.']]}
+];
+const QN=Q.filter(q=>!q.inter).length,A={};
+const dyn=document.getElementById('dyn');
+Q.forEach((q,i)=>{
+ const s=document.createElement('section');s.className='screen';s.id='s-'+i;
+ if(q.inter)s.innerHTML=`<div class="center inter"><div class="big">${q.big}</div><h2>${q.t}</h2><p>${q.p}</p><button class="btn" onclick="go(${i+1})">Continuar</button></div>`;
+ else s.innerHTML=`<div class="q"><h2>${q.t}</h2>${q.n?`<p class="note">${q.n}</p>`:''}<div class="opts">`+q.o.map((o,j)=>`<button class="opt" onclick="pick(${i},${j},this)"><span class="e">${o[0]}</span><span>${o[1]}</span><span class="r"></span></button>`).join('')+`</div></div>`;
+ dyn.appendChild(s);
+});
+function show(id){document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
+function start(){document.getElementById('hd').classList.add('on');go(0)}
+function restart(){for(const k in A)delete A[k];document.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));document.body.classList.remove('light');document.getElementById('stk').classList.remove('on');document.getElementById('hd').classList.remove('on');show('s-land')}
+function go(i){
+ if(i>=Q.length)return loading();
+ const n=Q.slice(0,i+1).filter(x=>!x.inter).length;
+ document.getElementById('qcount').textContent=`Pergunta ${Math.max(n,1)} de ${QN}`;
+ document.getElementById('bar').style.width=Math.round(i/Q.length*100)+'%';
+ show('s-'+i);
+}
+function pick(i,j,el){el.parentNode.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');A[Q[i].k]=j;setTimeout(()=>go(i+1),300)}
+function loading(){
+ document.getElementById('hd').classList.remove('on');show('s-load');
+ const li=[...document.querySelectorAll('#lsteps li')];li.forEach(l=>l.classList.remove('done'));
+ let p=0;const t=setInterval(()=>{p+=2;document.getElementById('pct').textContent=p+'%';li.forEach((l,k)=>{if(p>=(k+1)*20)l.classList.add('done')});if(p>=100){clearInterval(t);setTimeout(result,400)}},70);
+}
+const PERF={
+ sufoco:{em:'🔥',n:'No Sufoco',d:'As contas chegam antes do salário e você vive apagando incêndio. Não é desorganização: é falta de fôlego. O seu jogo é parar a bola de neve dos juros.',lvl:'Alerta vermelho'},
+ montanha:{em:'🎢',n:'Montanha-Russa',d:'Tem mês que fecha, tem mês que não. Qualquer imprevisto vira dívida nova no cartão. O seu jogo é ter ordem de pagamento e um colchão pequeno.',lvl:'Base em construção'},
+ invisivel:{em:'🫥',n:'Dinheiro Invisível',d:'O dinheiro entra e some, e você não sabe direito pra onde foi. O seu jogo é enxergar tudo num lugar só antes de qualquer corte.',lvl:'Base em construção'},
+ virada:{em:'🚀',n:'Pronto pra Virar',d:'Você já tem algum controle. Falta um plano com meta e data pra sair do "empatado" e fazer o dinheiro sobrar de verdade.',lvl:'No caminho certo'}
+};
+const PASSO=['Limpar o nome negociando as dívidas atrasadas','Quitar o cartão e sair do rotativo','Parar a bola de neve com a ordem certa de pagamento','Começar sua reserva (o seu "dinheiro do sim")'];
+const FOLGA=[100,150,250,400,150];
+const CK='#checkout';
+const MID=[1500,3500,10000,20000,null];
+const TAXA=[.08,.03,.07,.03,.05,0];
+const TIPO=['no cartão','em empréstimo','no cheque especial e contas atrasadas','em parcelas e carnês','espalhado em várias dívidas',''];
+function diasVirada(){const d=Math.ceil((new Date(2027,0,1)-new Date())/864e5);return d}
+const DOR=[
+ '📞 <b>A cobrança não te deixa em paz.</b> Quando você sabe exatamente o que vai pagar e quando, o telefone para de ser um susto: você tem uma resposta pra dar.',
+ '😔 <b>A vergonha pesa mais que a dívida.</b> Quem está no aperto quase nunca está assim por farra. Doença, separação, salário baixo, um imprevisto. Colocar tudo no papel é o primeiro passo pra parar de esconder.',
+ '👧 <b>Dizer "não" pra quem você ama dói.</b> Cada real que vai pra juros é um real que não volta pra sua casa. A ordem certa devolve esse dinheiro primeiro.',
+ '😵 <b>O medo de nunca acabar tem remédio: uma data.</b> Quando você vê o mês em que fica livre, a montanha vira degraus.',
+ '🧾 <b>Nome sujo trava a vida.</b> Mas dívida antiga costuma ter desconto em negociação e feirões. Saber qual atacar primeiro faz o seu dinheiro render mais.'
+];
+const ACOES={
+ peso:['Some a fatura, o rotativo e os parcelados: anote o total real do cartão','Liste saldo, parcela e juros de cada empréstimo','Separe as contas atrasadas por vencimento e coloque luz, água e aluguel no topo','Junte todas as parcelinhas e carnês numa lista só e some o total do mês','Coloque TODAS as dívidas numa lista só, sem esconder nenhuma','Anote tudo o que entra e sai por 7 dias'],
+ trava:['Pare de pagar "um pouco de cada": escolha UMA dívida pra atacar e pague o mínimo das outras','Coloque as dívidas em ordem de juros e ataque a mais cara primeiro','Esqueça o cafezinho: procure os 2 ou 3 gastos grandes que estão vazando','Reserve 10 minutos fixos por semana pra revisar, sem planilha complicada','Regra de ouro daqui pra frente: nada de dívida nova pra pagar dívida velha']
+};
+const APP={
+ peso:['💳 <b>O cartão pesa pra você:</b> você lança a fatura e os parcelados, e o app mostra quanto o rotativo está te custando e em que mês o cartão fica quitado.','🏦 <b>Empréstimo pesa pra você:</b> você lança saldo, parcela e juros, e o app mostra em que mês acaba e quanto economiza antecipando.','⚠️ <b>Contas atrasadas pesam:</b> o app organiza por vencimento e juros e mostra o que regularizar primeiro pra parar de acumular multa.','🛍️ <b>As parcelinhas viraram montanha:</b> o app soma todas as parcelas e carnês, mostra o peso real no seu mês e a ordem pra ir quitando uma por uma.','❓ <b>Você perdeu a conta:</b> o primeiro uso do app é justamente esse: tudo num lugar só e o número real, sem susto.','✅ <b>Sem dívida, falta controle:</b> o orçamento do mês mostra entradas, saídas e quanto ainda cabe gastar.'],
+ trava:['🤔 <b>Você não sabe por onde começar:</b> o app calcula a ordem de pagamento sozinho. Você só segue a lista, uma dívida por vez.','📈 <b>Você paga e a dívida não diminui:</b> o app ataca primeiro a dívida mais cara e mostra quanto de juros você deixa de pagar mudando a ordem.','✂️ <b>Cortar o cafezinho não adiantou:</b> o app mostra onde está o vazamento grande do seu mês, sem te fazer viver de miséria.','🧩 <b>Planilha te cansa:</b> no app não tem fórmula. Coloca os valores no celular e ele faz a conta.','🔁 <b>Você já trocou dívida por dívida:</b> o app junta todos os empréstimos numa lista só, mostra qual custa mais e monta a saída sem precisar de crédito novo.']
+};
+function perfil(){
+ if(A.fim===0||(A.peso===4&&A.fim<=1))return 'sufoco';
+ if(A.fim===1||A.trava===1||A.trava===4)return 'montanha';
+ if(A.ctrl<=1||A.trava===2||A.peso===3||A.peso===4)return 'invisivel';
+ return 'virada';
+}
+function score(){let s=34+A.fim*11+A.ctrl*6;if(A.peso===4)s-=8;if(A.peso===5)s+=8;return Math.max(12,Math.min(86,s))}
+function brl(v){return 'R$'+v.toLocaleString('pt-BR')}
+function result(){
+ const p=PERF[perfil()],sc=score(),f=FOLGA[A.renda];
+ const L=Math.PI*80,off=L*(1-sc/100);
+ const m=MID[A.total],tx=TAXA[A.peso],j=m&&tx?Math.round(m*tx/10)*10:0,dv=diasVirada();
+ let jurosBox='';
+ if(A.peso!==5){
+  jurosBox=m&&j?`<div class="box juros"><div class="k" style="font-size:11px;letter-spacing:1px;font-weight:700">🔥 O PREÇO DA BOLA DE NEVE</div><p style="font-size:14px;margin-top:8px">Com cerca de <b>${brl(m)}</b> devidos, principalmente ${TIPO[A.peso]}, os juros podem estar levando por volta de:</p><div class="big">${brl(j)}/mês</div><p style="font-size:14px">São <b>${brl(j*12)} por ano</b> que saem do seu bolso e não abatem um centavo da dívida.</p><div class="tiny" style="color:#8a6f6f">Estimativa conservadora com ~${Math.round(tx*100)}% ao mês. A taxa real muda por banco e contrato.</div></div>`
+  :`<div class="box juros"><div class="k" style="font-size:11px;letter-spacing:1px;font-weight:700">🔥 O PREÇO DA BOLA DE NEVE</div><p style="font-size:14px;margin-top:8px"><b>Você ainda não sabe quanto deve, e tudo bem.</b> É assim com a maioria. Mas enquanto o número fica escondido, os juros continuam correndo. O primeiro uso do app é descobrir esse número em 5 minutos.</p></div>`;
+ }
+ const ancora=j>17?`R$17 é menos do que os ~${brl(j)} que os juros podem levar em <b>um único mês</b>.`:'Menos que uma pizza, pra parar de pagar juro à toa.';
+ const urg=dv>0?`⏳ Faltam <b>${dv} dia${dv>1?'s':''}</b> pra 2027. Comece antes da virada.`:'🎆 2027 começou. Bora fazer o primeiro mês do jeito certo.';
+ document.body.classList.add('light');
+ document.getElementById('s-res').innerHTML=`
+ <div class="hero"><div class="tag">SEU PERFIL FINANCEIRO</div><div class="em">${p.em}</div><h2>${p.n}</h2><p>${p.d}</p>
+  <div class="gauge"><svg viewBox="0 0 200 110"><path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="16" stroke-linecap="round"/><path id="garc" d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L}" style="transition:stroke-dashoffset 1.4s ease"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#ffd166"/></linearGradient></defs></svg><div class="n">${sc}<small>/100</small></div></div>
+  <div class="lvl">Seu nível de controle hoje: <b>${p.lvl}</b></div>
+  <div class="step1"><small>🎯 Seu primeiro passo</small><div>${PASSO[A.prio]}</div></div>
+  <div class="proj">📈 Abrindo uma folga de <b>${brl(f)} por mês</b>, em 1 ano são <b>${brl(f*12)}</b> a menos de dívida.</div>
+  <div class="tiny">Simulação simples pela faixa de renda que você indicou, sem contar juros.</div></div>
+
+${jurosBox}
+ <div class="box why"><div class="k">💬 SOBRE O QUE TIRA SUA PAZ</div><p>${DOR[A.dor]}</p></div>
+
+ <div class="box"><h3>Seu plano em 3 ações</h3><ol class="num"><li>${ACOES.peso[A.peso]}</li><li>${ACOES.trava[A.trava]}</li><li>Pague primeiro o essencial e quem você deve pessoalmente. Depois negocie com os bancos, que costumam dar desconto em dívida atrasada</li></ol><p class="mut">É uma orientação inicial: dá pra aplicar tudo sem comprar nada.</p></div>
+
+ <div class="box why"><div class="k">💡 PELO QUE VOCÊ RESPONDEU</div><h3 style="margin-top:4px">Como o app resolve o seu caso</h3><p>${APP.peso[A.peso]}</p><p>${APP.trava[A.trava]}</p>
+  <a class="btn" style="margin-top:16px" href="${CK}">Quero o app que organiza isso por R$17</a>
+  <p class="after">${ancora}<br>Pagamento único. Garantia incondicional de 7 dias.</p></div>
+
+ <!-- DEPOIMENTOS: colocar aqui só prints REAIS de clientes quando tiver -->
+
+ <div class="box"><h3>Por que um app e não mais uma planilha?</h3>
+  <table class="vs"><tr><th></th><th>Planilha comum</th><th>App Saia das Dívidas</th></tr>
+  <tr><td>Conta</td><td>Você monta a fórmula</td><td>Ele calcula sozinho</td></tr>
+  <tr><td>Onde</td><td>Melhor no computador</td><td>Feito pro celular</td></tr>
+  <tr><td>Mostra</td><td>Pra onde o dinheiro foi</td><td>O que pagar primeiro e quando acaba</td></tr>
+  <tr><td>Juros</td><td>Não mostra</td><td>Quanto cada dívida te custa</td></tr>
+  <tr><td>Negociar</td><td>Você se vira</td><td>Roteiro e mensagens prontas</td></tr></table>
+  <p class="mut">Se você já começou planilha e largou na primeira semana, o problema não era você.</p></div>
+
+ <div class="box"><h3>📱 App Saia das Dívidas</h3>
+  <div class="mock"><div class="t">EXEMPLO DE PLANO NO APP</div><div class="l"><span>1º Cartão de crédito</span><span>quitado em mar/27</span></div><div class="l"><span>2º Cheque especial</span><span>quitado em jun/27</span></div><div class="l"><span>3º Carnê da loja</span><span>quitado em set/27</span></div><div class="l"><span>🎉 Livre das dívidas</span><span>set/2027</span></div></div>
+  <ul class="feat">
+   <li>Calculadora de dívidas: tudo num lugar só e o total real que você deve</li>
+   <li>Plano de quitação automático: bola de neve (da menor pra maior) ou ataque aos juros, você escolhe</li>
+   <li>Data de "livre das dívidas": você vê o mês em que o aperto acaba</li>
+   <li>Medidor de juros: quanto cada dívida está te custando por mês</li>
+   <li>Orçamento do mês: entradas, saídas e o "quanto ainda cabe"</li>
+   <li>Meta de reserva pra imprevisto não virar dívida nova</li>
+   <li>Funciona no celular, sem instalar nada da loja</li>
+  </ul>
+  <div class="k" style="font-size:12px;font-weight:700;color:#d8592a;letter-spacing:1px;margin-bottom:8px">🎁 E VOCÊ AINDA LEVA</div>
+  <div class="bon">
+   <div><b>Bônus 1 · Kit Negociação</b>Roteiro passo a passo e mensagens prontas pra pedir desconto ao banco, à empresa de cobrança, à loja e até pra conversar com quem você deve na família.</div>
+   <div><b>Bônus 2 · Guia Nome Limpo</b>Onde consultar suas dívidas de graça (Serasa e Registrato do Banco Central), como aproveitar feirões de negociação e como fugir do golpe do "limpa nome".</div>
+   <div><b>Bônus 3 · Desafio Virada 30 Dias</b>Uma tarefa de 5 minutos por dia em janeiro pra você sair do zero e terminar o mês com tudo no lugar.</div>
+  </div>
+  <div class="price"><small style="font-size:13px">App + 3 bônus</small><div class="v">R$17</div><small>pagamento único · sem mensalidade</small></div>
+  <div class="guar">🛡️ <b>Garantia incondicional de 7 dias:</b> testa, usa, e se não gostar por qualquer motivo, é só pedir o reembolso. O risco é todo nosso.</div>
+  <a class="btn" style="margin-top:14px" href="${CK}">Quero meu app + bônus por R$17</a>
+  <p class="after">Acesso imediato no celular. Pix ou cartão.<br>${urg}</p></div>
+
+ <div class="box"><h3>Perguntas frequentes</h3>
+  <details><summary>Ganho 1 salário mínimo. Isso não é conselho de rico?</summary><p>Não. Nada de "compre tudo à vista" ou "faça renda extra" pra quem já trabalha o dia inteiro. É pra você que mal paga o básico. Quem ganha pouco não pode deixar dinheiro escorrer em juro. O app mostra pra onde mandar cada real primeiro.</p></details>
+  <details><summary>Vocês negociam ou emprestam dinheiro?</summary><p>Não. Não somos banco nem empresa de cobrança, e nunca vamos pedir sua senha ou dados bancários. O app te dá o plano e o roteiro; quem negocia é você, com segurança.</p></details>
+  <details><summary>Isso é daquelas empresas de "limpa nome"?</summary><p>Não, e cuidado com elas: muitas cobram caro por liminar que cai em semanas. Aqui você paga R$17 uma vez e negocia direto com o credor, nos canais oficiais e gratuitos, com o nosso roteiro.</p></details>
+  <details><summary>Se eu pagar com desconto, meu nome fica limpo?</summary><p>Sim. Pela lei, depois de quitar, o credor tem até 5 dias úteis pra tirar seu nome dos órgãos de proteção. O banco pode guardar o histórico interno por um tempo, e o Guia Nome Limpo explica como lidar com isso.</p></details>
+  <details><summary>Preciso instalar alguma coisa?</summary><p>Não. Abre direto no navegador do celular e você pode salvar como atalho na tela inicial.</p></details>
+  <details><summary>E se eu já tentei de tudo?</summary><p>A maioria tentou cortar gasto ou fazer planilha. O que costuma faltar é a ordem certa de pagamento. É exatamente isso que o app entrega.</p></details>
+  <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia incondicional. Pediu, devolvemos 100%.</p></details>
+ </div>
+
+ <a class="redo" onclick="restart()">Refazer o quiz</a>
+ <p class="foot">Teste educativo. Não substitui orientação financeira profissional. Os resultados variam de pessoa pra pessoa.</p>`;
+ document.getElementById('stk').innerHTML=`<div class="in"><small>${urg}</small><a class="btn" href="${CK}">Quero por R$17</a></div>`;
+ show('s-res');document.getElementById('stk').classList.add('on');requestAnimationFrame(()=>setTimeout(()=>document.getElementById('garc').style.strokeDashoffset=off,150));
+}
+</script>
+</body>
+</html>
